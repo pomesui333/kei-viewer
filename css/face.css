@@ -1,0 +1,54 @@
+/* モニターの顔(本体と設定画面のプレビューで共通) */
+.kei-face { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--face, #e2fcff); }
+.kei-face circle[fill="none"] { stroke: var(--face, #e2fcff); }
+
+/* 表情の切り替え: 横線につぶれてから広がる */
+.kei-face .f-swap {
+  transform-box: view-box;
+  transform-origin: 800px 560px;
+  transition: transform 110ms ease-out, opacity 300ms;
+}
+.kei-face .f-swap.off { transform: scale(1.08, 0.025); transition: transform 80ms ease-in; }
+
+/* まばたき */
+.kei-face .f-eyes { transform-box: view-box; transform-origin: 800px 430px; transition: transform 60ms ease-in-out; }
+.kei-face .f-eyes.closed { transform: scaleY(0.07); }
+
+/* 首かしげ */
+.kei-face .f-tilt { transform-box: view-box; transform-origin: 800px 560px; transition: transform 0.35s ease; }
+.kei-face.tilted .f-tilt { transform: rotate(-7deg); }
+.kei-face .qmark { animation: qmark 1.2s ease-in-out infinite; }
+@keyframes qmark { 50% { opacity: 0.45; } }
+
+/* 眠り: 暗くして Z が浮かぶ */
+.kei-face.dim .f-swap { opacity: 0.55; }
+.kei-face .zzz text { transform-box: fill-box; transform-origin: center; animation: zzz 2.4s ease-out infinite; opacity: 0; }
+.kei-face .zzz text:nth-child(2) { animation-delay: 0.5s; }
+.kei-face .zzz text:nth-child(3) { animation-delay: 1s; }
+@keyframes zzz {
+  0%   { opacity: 0; transform: translate(0, 30px); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(30px, -40px); }
+}
+
+/* 涙が落ちる */
+.kei-face .tear path { transform-box: fill-box; transform-origin: center; animation: tear 1.8s ease-in infinite; }
+@keyframes tear {
+  0%   { opacity: 0; transform: translateY(-20px) scale(0.6); }
+  20%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(150px) scale(0.9); }
+}
+
+/* 画面の乱れ: 色ずれ + ずれる */
+.kei-face .f-ghost g { transform-box: view-box; transform-origin: 800px 430px; opacity: 0.8; }
+.kei-face .f-ghost .gh-a { fill: #ff8fd8; transform: translate(-34px, 8px) skewX(-16deg) scaleX(1.2); }
+.kei-face .f-ghost .gh-b { fill: #8ff8ff; transform: translate(36px, -6px) skewX(-16deg) scaleX(1.2); }
+.kei-face.glitch .f-eyes { transform: skewX(-16deg) scaleX(1.2); transform-origin: 800px 430px; }
+.kei-face.glitch .f-mouth { transform-box: view-box; transform-origin: 800px 770px; transform: translateX(40px) skewX(-25deg); }
+.kei-face.jitter { animation: jitter 180ms steps(3) infinite; }
+@keyframes jitter {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(-1.2%, 0.4%); }
+  66%  { transform: translate(1%, -0.3%); }
+  100% { transform: translate(0, 0); }
+}

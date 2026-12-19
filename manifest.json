@@ -1,0 +1,13 @@
+{
+  "name": "ケイ",
+  "short_name": "ケイ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#8f9cf2",
+  "theme_color": "#8f9cf2",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

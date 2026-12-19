@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ケイ">
+<meta name="theme-color" content="#8f9cf2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="css/face.css">
+<link rel="stylesheet" href="css/style.css">
+<title>ケイ</title>
+</head>
+<body>
+
+<main id="app">
+  <!-- 画面全体がケイの顔(モニター)。傾き → 跳ねる → 呼吸 の順に重ねて、動きがぶつからないようにする -->
+  <div id="chara">
+    <div id="tilt">
+      <div id="bounce">
+        <div id="breath">
+          <svg id="face" aria-label="ケイの顔"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="scan" aria-hidden="true"><div id="scan-roll"></div></div>
+  <div class="zone" id="zone-head" data-zone="head"><span>頭</span></div>
+  <div class="zone" id="zone-body" data-zone="body"><span>顔・体</span></div>
+
+  <!-- 上部: マイクの状態と認識中の文字(デバッグ表示中のみ) -->
+  <div id="status" class="debug-only">
+    <span id="mic-dot"></span><span id="mic-text">停止中</span>
+    <span id="interim"></span>
+  </div>
+
+  <!-- 下部: デバッグパネル -->
+  <section id="debug" class="debug-only">
+    <div class="row"><b>声のテスト</b><span id="dbg-voice"></span></div>
+    <div class="row"><b>表情</b><span id="dbg-expr"></span></div>
+    <div class="row">
+      <b>その他</b>
+      <button type="button" id="dbg-sleep">眠らせる</button>
+      <button type="button" id="dbg-zones">判定エリア表示</button>
+      <button type="button" id="dbg-mic">音声認識を再開</button>
+      <a href="settings.html" class="btn">設定画面へ</a>
+      <button type="button" id="dbg-close">閉じる</button>
+    </div>
+    <div class="row log"><b>ログ</b><span id="dbg-log"></span></div>
+  </section>
+
+  <!-- 左下の角を長押しでデバッグパネルを出す(見えない) -->
+  <div id="secret" aria-hidden="true"></div>
+
+  <!-- 音声認識が止まったときの案内 -->
+  <button type="button" id="retap" hidden>
+    <span id="retap-msg"></span><small>ここをタップで再開</small>
+  </button>
+
+  <!-- 起動画面: タップを起点にマイクを使い始める(iPad の制約) -->
+  <div id="start">
+    <div class="start-box">
+      <p class="start-name">ケイ</p>
+      <button type="button" id="start-btn">はじめる</button>
+      <p class="start-note" id="start-note">はじめるとマイクの許可を聞かれます。「許可」を選んでください。</p>
+    </div>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/match.js"></script>
+<script src="js/face.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/state.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

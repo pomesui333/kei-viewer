@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ケイ 設定</title>
+<link rel="stylesheet" href="css/face.css">
+<link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+
+<div id="layout">
+  <!-- 左上: プレビュー(当たり判定の位置を確認) -->
+  <section id="preview-pane">
+    <div id="preview-box">
+      <div id="preview">
+        <svg id="preview-face"></svg>
+        <div class="pz" id="pz-head"><span>頭</span></div>
+        <div class="pz" id="pz-body"><span>顔・体</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 左下: 保存と試す操作 -->
+  <section id="ops-pane">
+    <div id="save-bar">
+      <button type="button" id="save" class="primary">保存する</button>
+      <a href="index.html" class="btn">本体に戻る</a>
+      <span id="dirty"></span>
+    </div>
+    <div class="ops-scroll">
+      <h3>言葉の判定を試す</h3>
+      <p class="hint">文を入れると、どの反応になるかを表示します(保存前の設定で判定します)。</p>
+      <div class="inline">
+        <input type="text" id="try-text" placeholder="例: ケイ、かわいいね">
+        <button type="button" id="try-btn">判定</button>
+      </div>
+      <p id="try-result" class="result">—</p>
+
+      <h3>別の iPad へ移す</h3>
+      <p class="hint">「書き出す」でファイルを保存し、移したい iPad で「読み込む」から選びます。</p>
+      <div class="inline">
+        <button type="button" id="export">書き出す</button>
+        <label class="btn file">読み込む<input type="file" id="import" accept=".json,application/json"></label>
+      </div>
+
+      <h3>元に戻す</h3>
+      <div class="inline">
+        <button type="button" id="reset" class="danger">すべて初期値に戻す</button>
+      </div>
+      <p id="msg" class="result"></p>
+    </div>
+  </section>
+
+  <!-- 右: 設定(番号順) -->
+  <section id="settings-pane">
+    <h2>① 画面の色</h2>
+    <div class="card">
+      <p class="hint">モニターの色</p>
+      <div class="inline">
+        <input type="color" id="bg">
+        <span id="bg-swatches"></span>
+      </div>
+      <p class="hint">目・口の色</p>
+      <div class="inline">
+        <input type="color" id="fc">
+        <span id="fc-swatches"></span>
+      </div>
+      <div class="field"><label for="scanlines">横線(走査線)を出す</label><div class="val"><input type="checkbox" id="scanlines"></div></div>
+    </div>
+
+    <h2>② 声への反応</h2>
+    <p class="hint">言葉は「、」か改行で区切ります。カタカナ/ひらがな・全角/半角の違いは気にしなくて大丈夫です。複数の言葉が入っていたときは「優先」の数字が小さい反応を1つだけ出します。</p>
+    <div id="triggers"></div>
+    <button type="button" id="add-trigger">＋ 反応を追加</button>
+
+    <h2>③ 反応しない言い方</h2>
+    <div class="card">
+      <p class="hint">言葉のすぐ後にこれが続いたら反応しません(「好き<b>じゃない</b>」など)。</p>
+      <textarea id="negations" rows="3"></textarea>
+    </div>
+
+    <h2>④ 音声の細かい設定</h2>
+    <div class="card" id="f-speech"></div>
+
+    <h2>⑤ タッチ</h2>
+    <div class="card" id="f-touch"></div>
+
+    <h2>⑥ 当たり判定の位置</h2>
+    <p class="hint">画像に対する %。左のプレビューで位置を確認できます。</p>
+    <div class="card" id="f-zones"></div>
+
+    <h2>⑦ 待機中の動き</h2>
+    <div class="card" id="f-idle"></div>
+
+    <h2>⑧ 表示</h2>
+    <div class="card" id="f-display"></div>
+  </section>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/match.js"></script>
+<script src="js/face.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>
