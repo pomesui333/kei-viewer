@@ -6,8 +6,20 @@
   var draft = KeiStore.load();
   var face = KeiFace.create($('preview-face'));
   face.set('idle', true);
-  face.fit();
-  window.addEventListener('resize', function () { face.fit(); });
+  // プレビューを枠に収まる 4:3 にする(古い Safari は CSS の cqw/cqh が効かず、下が切れて口が見えないため JS で決める)
+  function sizePreview() {
+    var box = $('preview-box'), pv = $('preview');
+    var w = box.clientWidth * 0.94, h = box.clientHeight * 0.94;
+    if (!w || !h) return;
+    var pw = Math.min(w, h * 4 / 3);
+    pv.style.width = pw + 'px';
+    pv.style.height = (pw * 3 / 4) + 'px';
+    face.fit();
+  }
+  sizePreview();
+  window.addEventListener('resize', sizePreview);
+  window.addEventListener('orientationchange', function () { setTimeout(sizePreview, 300); });
+  window.addEventListener('load', sizePreview);
   var backTimer = null;
   // プレビューで表情を少し見せてから通常に戻す
   function preview(name) {

@@ -14,13 +14,20 @@
     return '<rect x="' + (-w / 2) + '" y="' + (-h / 2) + '" width="' + w + '" height="' + h + '" rx="' + r + '"/>';
   }
 
+  function jitoEye(dir) {
+    var o = dir * 45;
+    return '<rect x="-150" y="-60" width="300" height="30" rx="6"/>' +
+      '<path transform="translate(' + o + ',0)" d="M-95,-32 H95 V15 Q95,55 55,55 H-55 Q-95,55 -95,15 Z"/>';
+  }
+
   // 目の形(左目・中心が 0,0)。番号は表情表の目の番号
   var EYE = {
     normal: rr(150, 300, 75),                                   // 1 通常目
     shut: rr(240, 46, 23),                                      // 2 閉じ目
     angry: '<path d="M-170,-90 C-70,-40 60,0 165,15 C120,110 -40,120 -120,40 C-160,0 -178,-50 -170,-90 Z"/>', // 3 怒り目
-    jito: '<rect x="-150" y="-60" width="300" height="30" rx="6"/>' +             // 4 じと目
-          '<path d="M-95,-32 H95 V15 Q95,55 55,55 H-55 Q-95,55 -95,15 Z"/>',
+    // 4 じと目: 黒目(下の四角)が左に寄っていて、両目とも左を見る
+    jito: jitoEye(-1),
+    jitoR: jitoEye(1),   // 右目は左右反転して描くので、寄せる向きを逆にしておく
     chevron: '<path d="M-125,-100 L-90,-145 L130,-22 L130,22 L-90,145 L-125,100 L45,0 Z"/>' // 5 ＞＜目
   };
   // 照れの斜線(左目の外側の下)
@@ -58,8 +65,8 @@
     smile_shy: { eye: EYE.shut, blush: true, mouth: MOUTH.B },            // 2-B + 照れ
     angry:     { eye: EYE.angry, mouth: MOUTH.B },                        // 3-B
     angry_c:   { eye: EYE.angry, mouth: MOUTH.C },                        // 3-C
-    jito:      { eye: EYE.jito, mouth: MOUTH.A },                         // 4-A
-    jito_shy:  { eye: EYE.jito, blush: true, mouth: MOUTH.A },            // 4-A + 照れ
+    jito:      { eye: EYE.jito, eyeR: EYE.jitoR, mouth: MOUTH.A },                         // 4-A
+    jito_shy:  { eye: EYE.jito, eyeR: EYE.jitoR, blush: true, mouth: MOUTH.A },            // 4-A + 照れ
     happy:     { eye: EYE.chevron, mouth: MOUTH.C, cls: 'pink' },         // 5-C(ピンクの画面)
     surprised: { eye: '', mouth: '', extra: EXCL },                       // ！
     glitch:    { eye: EYE.normal, mouth: MOUTH.A, cls: 'glitch' }
