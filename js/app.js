@@ -78,6 +78,10 @@
     status: function (kind, text) {
       $('mic-dot').dataset.kind = kind;
       $('mic-text').textContent = text;
+      if (startStep === 'fs') {
+        if (kind === 'on') $('start-note').textContent = 'マイクの準備ができました。押すと全画面で始まります。';
+        else if (kind === 'err' || kind === 'na') $('start-note').textContent = 'マイクが使えません(' + text + ')。押すとタッチだけで始まります。';
+      }
     },
     interim: function (text) { $('interim').textContent = text; },
     hit: handleHit,
@@ -94,13 +98,35 @@
   });
 
   // ---------- 起動 ----------
-  startBtn.addEventListener('click', function () {
+  // 全画面にするとマイクの許可の確認が隠れて押せないため、
+  // 1回目のタップでマイクを許可してもらい、2回目のタップで全画面にする
+  var startStep = 'mic';
+  function canFullscreen() {
+    var el = document.documentElement;
+    return S.display.tryFullscreen && !KeiSpeech.isStandalone() &&
+      !!(el.requestFullscreen || el.webkitRequestFullscreen) &&
+      !(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function begin() {
     $('start').classList.add('hide');
-    KeiSpeech.start();          // タップの中で呼ぶ(iPad の制約)
-    if (S.display.keepScreenOn) keepScreenOn();
-    if (S.display.tryFullscreen) tryFullscreen();
     if (S.display.showDebugOnStart) document.body.classList.add('debug');
     KeiState.activity();
+  }
+  startBtn.addEventListener('click', function () {
+    if (startStep === 'mic') {
+      KeiSpeech.start();          // タップの中で呼ぶ(iPad の制約)
+      if (S.display.keepScreenOn) keepScreenOn();
+      if (!canFullscreen()) { startStep = 'done'; begin(); return; }
+      startStep = 'fs';
+      startBtn.textContent = '全画面ではじめる';
+      $('start-note').textContent = 'マイクの許可を聞かれたら「許可」を選んで、もう一度押してください。';
+      return;
+    }
+    if (startStep === 'fs') {
+      startStep = 'done';
+      tryFullscreen();
+      begin();
+    }
   });
 
   function tryFullscreen() {
