@@ -14,30 +14,36 @@ window.KEI_DEFAULTS = {
   // 音声トリガー。priority が小さいほど優先(複数の言葉が入っていたら1つだけ反応)
   triggers: [
     {
-      id: 'angry', label: '怒り', priority: 1,
-      words: ['ばか', '馬鹿', 'だめ', 'うるさい'],
-      expression: 'angry', durationMs: 3500
+      id: 'keichan', label: 'ケイちゃん', priority: 1,
+      // 「ケイ」より先に判定するので、「ケイちゃん」は呼びかけではなくこちらになる
+      words: ['ケイちゃん', '敬ちゃん', '慶ちゃん'],
+      expression: 'angry_c', durationMs: 3500
     },
     {
-      id: 'sad', label: '悲しい', priority: 2,
-      words: ['嫌い', 'きらい', 'あっちいって'],
-      expression: 'sad', durationMs: 4000
+      id: 'thanks', label: '嬉しい', priority: 2,
+      words: ['ありがとう', 'ありがと', 'うれしい', '嬉しい'],
+      expression: 'happy', durationMs: 3500
     },
     {
       id: 'praise', label: '褒め', priority: 3,
-      words: ['かわいい', '可愛い', 'すき', '好き'],
-      expression: 'happy_shy', durationMs: 3500
+      words: ['すごい', '凄い', 'すげー', 'えらい', '偉い', 'さすが'],
+      expression: 'jito_shy', durationMs: 3500
     },
     {
-      id: 'question', label: '気遣い', priority: 4,
-      words: ['どうしたの', '大丈夫', 'だいじょうぶ', '元気'],
-      expression: 'curious', durationMs: 3500
+      id: 'cute', label: 'かわいい', priority: 4,
+      words: ['かわいい', '可愛い'],
+      expression: 'jito', durationMs: 3500
     },
     {
-      id: 'call', label: '呼びかけ', priority: 5,
+      id: 'members', label: '他の部員', priority: 5,
+      words: ['アリス', 'ミドリ', 'モモイ', 'ユズ', '先生', 'せんせい'],
+      expression: 'plain_shy', durationMs: 3500
+    },
+    {
+      id: 'call', label: '呼びかけ', priority: 6,
       // 「系」「K」は普段の会話でも出やすいので初期値では外している(設定画面で追加できる)
-      words: ['ケイ', 'けい', '敬', '慶', 'おーい'],
-      expression: 'smile', durationMs: 3000
+      words: ['ケイ', '敬', '慶', 'おーい'],
+      expression: 'talk', durationMs: 3000
     }
   ],
 
@@ -55,13 +61,13 @@ window.KEI_DEFAULTS = {
   touch: {
     tapMaxMs: 350,           // これより短く押して離したらタップ
     tapMaxMovePx: 20,        // タップ・長押しとみなす移動量の上限
-    petMinMovePx: 45,        // 頭の上でこれ以上動かしたら「なでる」
+    petMinMovePx: 45,        // これ以上動かしたら「スワイプ」
     holdMinMs: 750,          // 動かさずにこれ以上押したら「長押し」
     tapReturnMs: 2200,       // タップ反応から元に戻るまで
     releaseReturnMs: 2000,   // 指を離してから元に戻るまで
-    angryTapCount: 4,        // 体をこの回数つつくと怒る
-    angryTapWindowMs: 3000,  // ↑を数える時間
-    angryReturnMs: 3500,
+    rapidTapCount: 2,        // この回数続けてタップすると「！」
+    rapidTapWindowMs: 1200,  // ↑を数える時間
+    rapidReturnMs: 2500,
     tiltMaxDeg: 2,           // 指の位置に合わせて顔が傾く最大角度
     followEyes: true         // 押している間、目が指の方を見る
   },
@@ -90,16 +96,18 @@ window.KEI_DEFAULTS = {
 
 // 表情の一覧。設定画面のボタンやデバッグパネルに使う
 // face: false は声の反応に選べない(まばたき・眠り・乱れ)
+// 目 1通常 2閉じ 3怒り 4じと 5＞＜ / 口 A閉じ B開け C怒り
 window.KEI_EXPRESSIONS = [
-  { id: 'idle', label: '通常' },
-  { id: 'happy_shy', label: '照れ笑い' },
-  { id: 'smile', label: '笑顔' },
-  { id: 'curious', label: '首かしげ' },
-  { id: 'angry', label: '怒り' },
-  { id: 'shy_pet', label: 'なでなで照れ' },
-  { id: 'surprised', label: '驚き' },
-  { id: 'stare', label: '見つめる' },
-  { id: 'sad', label: '悲しい' },
+  { id: 'idle', label: '通常 1-A' },
+  { id: 'talk', label: '口あけ 1-B' },
+  { id: 'plain_shy', label: '照れ 1-A' },
+  { id: 'smile_shy', label: '照れ笑い 2-B' },
+  { id: 'angry', label: '怒り 3-B' },
+  { id: 'angry_c', label: '怒り 3-C' },
+  { id: 'jito', label: 'じと目 4-A' },
+  { id: 'jito_shy', label: 'じと目照れ 4-A' },
+  { id: 'happy', label: '喜び 5-C(ピンク)' },
+  { id: 'surprised', label: '！' },
   { id: 'blink', label: 'まばたき', face: false },
   { id: 'sleep', label: '眠り', face: false },
   { id: 'glitch', label: '画面の乱れ', face: false }

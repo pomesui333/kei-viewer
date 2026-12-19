@@ -27,6 +27,7 @@ body {
 #preview-box { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 14px; overflow: hidden; background: #3a3550; container-type: size; }
 /* iPad 横向き(4:3)の画面に見立てる */
 #preview { position: relative; width: min(94cqw, 125cqh); aspect-ratio: 4 / 3; background: var(--bg, #8f9cf2); }
+#preview:has(.pink) { background: var(--pink-bg, #f0a6d8); }
 #preview-face { position: absolute; inset: 4% 3%; width: 94%; height: 92%; }
 .pz { position: absolute; outline: 2px dashed rgba(255, 90, 160, 0.95); background: rgba(255, 140, 200, 0.14); }
 #pz-body { outline-color: rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.08); }

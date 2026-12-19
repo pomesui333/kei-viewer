@@ -52,13 +52,13 @@
     'f-touch': [
       { path: 'touch.tapMaxMs', label: 'タップとみなす押す時間', unit: '秒未満', scale: 1000, step: 0.05, min: 0.05 },
       { path: 'touch.tapMaxMovePx', label: 'タップ・長押しとみなす指の動き', unit: 'px未満', step: 1, min: 1 },
-      { path: 'touch.petMinMovePx', label: 'なでるとみなす指の動き', unit: 'px超', step: 1, min: 1 },
+      { path: 'touch.petMinMovePx', label: 'スワイプとみなす指の動き', unit: 'px超', step: 1, min: 1 },
       { path: 'touch.holdMinMs', label: '長押しとみなす時間', unit: '秒以上', scale: 1000, step: 0.05, min: 0.1 },
       { path: 'touch.tapReturnMs', label: 'タップ反応の長さ', unit: '秒', scale: 1000, step: 0.1, min: 0.3 },
       { path: 'touch.releaseReturnMs', label: '指を離してから戻るまで', unit: '秒', scale: 1000, step: 0.1, min: 0 },
-      { path: 'touch.angryTapCount', label: '体を何回つつくと怒るか', unit: '回', step: 1, min: 2 },
-      { path: 'touch.angryTapWindowMs', label: '↑を数える時間', unit: '秒', scale: 1000, step: 0.5, min: 0.5 },
-      { path: 'touch.angryReturnMs', label: '怒りの長さ', unit: '秒', scale: 1000, step: 0.1, min: 0.3 },
+      { path: 'touch.rapidTapCount', label: '何回続けてタップすると「！」か', unit: '回', step: 1, min: 2 },
+      { path: 'touch.rapidTapWindowMs', label: '↑を数える時間', unit: '秒', scale: 1000, step: 0.5, min: 0.5 },
+      { path: 'touch.rapidReturnMs', label: '「！」の長さ', unit: '秒', scale: 1000, step: 0.1, min: 0.3 },
       { path: 'touch.tiltMaxDeg', label: '指に合わせて顔が傾く角度', unit: '度', step: 0.5, min: 0, max: 15 },
       { path: 'touch.followEyes', label: '押している間、目が指を追いかける', type: 'bool' }
     ],
@@ -180,7 +180,7 @@
 
   $('add-trigger').addEventListener('click', function () {
     var n = draft.triggers.length + 1;
-    draft.triggers.push({ id: 'custom' + Date.now(), label: '新しい反応' + n, priority: n + 4, words: [], expression: 'smile', durationMs: 3000 });
+    draft.triggers.push({ id: 'custom' + Date.now(), label: '新しい反応' + n, priority: n + 4, words: [], expression: 'talk', durationMs: 3000 });
     markDirty();
     buildTriggers();
     $('settings-pane').scrollTop = $('add-trigger').offsetTop;

@@ -10,15 +10,8 @@
 }
 .kei-face .f-swap.off { transform: scale(1.08, 0.025); transition: transform 80ms ease-in; }
 
-/* まばたき */
-.kei-face .f-eyes { transform-box: view-box; transform-origin: 800px 430px; transition: transform 60ms ease-in-out; }
-.kei-face .f-eyes.closed { transform: scaleY(0.07); }
-
-/* 首かしげ */
-.kei-face .f-tilt { transform-box: view-box; transform-origin: 800px 560px; transition: transform 0.35s ease; }
-.kei-face.tilted .f-tilt { transform: rotate(-7deg); }
-.kei-face .qmark { animation: qmark 1.2s ease-in-out infinite; }
-@keyframes qmark { 50% { opacity: 0.45; } }
+/* ＞＜目の喜び: 画面がピンクになる(背景は style.css / settings.css) */
+.kei-face.pink { fill: var(--pink-face, #fff3fc); }
 
 /* 眠り: 暗くして Z が浮かぶ */
 .kei-face.dim .f-swap { opacity: 0.55; }
@@ -29,14 +22,6 @@
   0%   { opacity: 0; transform: translate(0, 30px); }
   30%  { opacity: 1; }
   100% { opacity: 0; transform: translate(30px, -40px); }
-}
-
-/* 涙が落ちる */
-.kei-face .tear path { transform-box: fill-box; transform-origin: center; animation: tear 1.8s ease-in infinite; }
-@keyframes tear {
-  0%   { opacity: 0; transform: translateY(-20px) scale(0.6); }
-  20%  { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(150px) scale(0.9); }
 }
 
 /* 画面の乱れ: 色ずれ + ずれる */

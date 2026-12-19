@@ -128,7 +128,7 @@
     var min = S.idle.blinkMinMs, max = Math.max(min, S.idle.blinkMaxMs);
     setTimeout(function () {
       if (mode === 'idle' || mode === 'reaction') {
-        if (expr === 'idle' || expr === 'stare' || expr === 'surprised' || expr === 'sad') {
+        if (expr === 'idle' || expr === 'talk' || expr === 'jito') {
           face.blink(S.idle.blinkMs);
           // ときどき2回続けてまばたきする
           if (Math.random() < 0.2) setTimeout(function () { face.blink(S.idle.blinkMs); }, S.idle.blinkMs + 120);

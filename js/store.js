@@ -2,7 +2,7 @@
  * 設定の読み書き。初期値(config.js)に、iPad に保存した変更を重ねて使う。
  */
 (function () {
-  var KEY = 'kei-viewer-settings-v1';
+  var KEY = 'kei-viewer-settings-v2';
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 

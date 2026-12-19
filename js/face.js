@@ -14,17 +14,14 @@
     return '<rect x="' + (-w / 2) + '" y="' + (-h / 2) + '" width="' + w + '" height="' + h + '" rx="' + r + '"/>';
   }
 
-  // 目の形(左目・中心が 0,0)
+  // 目の形(左目・中心が 0,0)。番号は表情表の目の番号
   var EYE = {
-    tall: rr(150, 300, 75),
-    lid: '<rect x="-150" y="-125" width="300" height="30" rx="6"/>' +
-         '<path d="M-95,-75 H95 V10 A95,95 0 0 1 -95,10 Z"/>',
-    square: rr(250, 260, 60),
-    arch: '<path d="M-175,55 Q0,-200 175,55 L132,64 Q0,-95 -132,64 Z"/>',
-    blade: '<path d="M-170,-90 C-70,-40 60,0 165,15 C120,110 -40,120 -120,40 C-160,0 -178,-50 -170,-90 Z"/>',
-    wide: rr(240, 140, 70),
-    closed: '<path d="M-175,-30 Q0,175 175,-30 L138,-42 Q0,92 -138,-42 Z"/>',
-    tallShort: '<g transform="translate(0,25)">' + rr(150, 210, 75) + '</g>'
+    normal: rr(150, 300, 75),                                   // 1 通常目
+    shut: rr(240, 46, 23),                                      // 2 閉じ目
+    angry: '<path d="M-170,-90 C-70,-40 60,0 165,15 C120,110 -40,120 -120,40 C-160,0 -178,-50 -170,-90 Z"/>', // 3 怒り目
+    jito: '<rect x="-150" y="-125" width="300" height="30" rx="6"/>' +            // 4 じと目
+          '<path d="M-95,-75 H95 V10 A95,95 0 0 1 -95,10 Z"/>',
+    chevron: '<path d="M-125,-100 L-90,-145 L130,-22 L130,22 L-90,145 L-125,100 L45,0 Z"/>' // 5 ＞＜目
   };
   // 照れの斜線(左目の外側の下)
   var BLUSH = (function () {
@@ -36,42 +33,36 @@
     return s;
   })();
 
-  // 口(中心が 0,0)
+  // 口(中心が 0,0)。記号は表情表の口の記号
   var MOUTH = {
-    bar: rr(220, 42, 10),
-    barShort: rr(180, 36, 10),
-    box: rr(220, 140, 18),
-    boxSmall: rr(170, 125, 16),
-    bowl: '<path d="M-95,-30 H95 A95,75 0 0 1 -95,-30 Z"/>',
-    bowlSmall: '<path d="M-70,-22 H70 A70,55 0 0 1 -70,-22 Z"/>',
-    small: rr(110, 60, 24),
-    ring: '<circle r="42" fill="none" stroke-width="24"/>',
-    frown: '<path d="M-75,30 Q0,-45 75,30 L52,38 Q0,-2 -52,38 Z"/>'
+    A: rr(220, 42, 10),                                           // 閉じ口
+    B: rr(200, 140, 18),                                          // 開け口
+    C: '<path d="M-85,35 Q0,-50 85,35 L60,44 Q0,-5 -60,44 Z"/>'   // 怒り口
   };
 
-  var TEAR = '<g class="tear" transform="translate(' + (CX + EYE_DX + 110) + ',' + (EYE_Y + 120) + ')">' +
-    '<path d="M0,-45 C25,-10 35,10 35,25 A35,35 0 0 1 -35,25 C-35,10 -25,-10 0,-45 Z"/></g>';
-  var QMARK = '<text class="qmark" x="1235" y="290" font-size="210" font-weight="900" ' +
-    'font-family="Arial Rounded MT Bold, Arial, sans-serif" transform="rotate(14 1235 220)">?</text>';
+  // ！(目と口の代わりに画面の真ん中に出す)
+  var EXCL = '<rect x="' + (CX - 58) + '" y="190" width="116" height="440" rx="52"/>' +
+    '<rect x="' + (CX - 72) + '" y="690" width="144" height="110" rx="34"/>';
   var ZZZ = '<g class="zzz">' +
     '<text x="1180" y="330" font-size="110" font-weight="900" font-family="Arial, sans-serif">Z</text>' +
     '<text x="1265" y="255" font-size="84" font-weight="900" font-family="Arial, sans-serif">Z</text>' +
     '<text x="1330" y="200" font-size="60" font-weight="900" font-family="Arial, sans-serif">Z</text></g>';
 
-  // 表情の定義
+  // 表情の定義(目-口 + 照れ / Z / ！)
   var FACES = {
-    idle:      { eye: EYE.tall, mouth: MOUTH.bar },
-    blink:     { eye: EYE.tall, mouth: MOUTH.bar, closed: true },
-    stare:     { eye: EYE.lid, mouth: MOUTH.bar },
-    surprised: { eye: EYE.square, mouth: MOUTH.box },
-    smile:     { eye: EYE.arch, mouth: MOUTH.bowl },
-    happy_shy: { eye: EYE.lid, blush: true, mouth: MOUTH.barShort },
-    shy_pet:   { eye: EYE.arch, blush: true, mouth: MOUTH.bowlSmall },
-    angry:     { eye: EYE.blade, mouth: MOUTH.boxSmall },
-    sad:       { eye: EYE.wide, mouth: MOUTH.small, extra: TEAR },
-    curious:   { eye: EYE.tall, eyeR: EYE.tallShort, mouth: MOUTH.ring, extra: QMARK, cls: 'tilted' },
-    sleep:     { eye: EYE.closed, mouth: MOUTH.frown, extra: ZZZ, cls: 'dim' },
-    glitch:    { eye: EYE.tall, mouth: MOUTH.bar, cls: 'glitch' }
+    idle:      { eye: EYE.normal, mouth: MOUTH.A },                       // 1-A 待機
+    blink:     { eye: EYE.shut, mouth: MOUTH.A },                         // 2-A まばたき
+    sleep:     { eye: EYE.shut, mouth: MOUTH.A, extra: ZZZ, cls: 'dim' }, // 2-A + Z
+    talk:      { eye: EYE.normal, mouth: MOUTH.B },                       // 1-B
+    plain_shy: { eye: EYE.normal, blush: true, mouth: MOUTH.A },          // 1-A + 照れ
+    smile_shy: { eye: EYE.shut, blush: true, mouth: MOUTH.B },            // 2-B + 照れ
+    angry:     { eye: EYE.angry, mouth: MOUTH.B },                        // 3-B
+    angry_c:   { eye: EYE.angry, mouth: MOUTH.C },                        // 3-C
+    jito:      { eye: EYE.jito, mouth: MOUTH.A },                         // 4-A
+    jito_shy:  { eye: EYE.jito, blush: true, mouth: MOUTH.A },            // 4-A + 照れ
+    happy:     { eye: EYE.chevron, mouth: MOUTH.C, cls: 'pink' },         // 5-C(ピンクの画面)
+    surprised: { eye: '', mouth: '', extra: EXCL },                       // ！
+    glitch:    { eye: EYE.normal, mouth: MOUTH.A, cls: 'glitch' }
   };
 
   function el(tag, attrs) {
@@ -106,7 +97,7 @@
     gTilt.appendChild(gLook);
     svg.appendChild(gTilt);
 
-    var current = null, swapTimer = null;
+    var current = null, swapTimer = null, blinkTimer = null;
     var look = { x: 0, y: 0, tx: 0, ty: 0 }, raf = null;
 
     function eyesSvg(f) {
@@ -119,13 +110,12 @@
     function draw(name) {
       var f = FACES[name] || FACES.idle;
       gEyes.innerHTML = eyesSvg(f);
-      gEyes.classList.toggle('closed', !!f.closed);
-      gMouth.innerHTML = '<g transform="translate(' + CX + ',' + MOUTH_Y + ')">' + f.mouth + '</g>';
+      gMouth.innerHTML = !f.mouth ? '' : '<g transform="translate(' + CX + ',' + MOUTH_Y + ')">' + f.mouth + '</g>';
       gExtra.innerHTML = f.extra || '';
       gGhost.innerHTML = f.cls === 'glitch'
         ? '<g class="gh-a">' + eyesSvg(f) + '</g><g class="gh-b">' + eyesSvg(f) + '</g>'
         : '';
-      svg.classList.remove('tilted', 'dim', 'glitch');
+      svg.classList.remove('dim', 'glitch', 'pink');
       if (f.cls) svg.classList.add(f.cls);
     }
 
@@ -135,6 +125,7 @@
       var prev = current;
       current = name;
       clearTimeout(swapTimer);
+      clearTimeout(blinkTimer);
       if (instant || prev == null || opts.noSwap) { gSwap.classList.remove('off'); draw(name); return; }
       gSwap.classList.add('off');
       swapTimer = setTimeout(function () {
@@ -143,13 +134,13 @@
       }, 85);
     }
 
-    /** まばたき */
+    /** まばたき(目を閉じ目 2 に一瞬だけ変える) */
     function blink(ms) {
-      gEyes.classList.add('closed');
-      setTimeout(function () {
-        var f = FACES[current] || FACES.idle;
-        if (!f.closed) gEyes.classList.remove('closed');
-      }, ms || 140);
+      var f = FACES[current] || FACES.idle;
+      if (!f.eye) return;
+      gEyes.innerHTML = eyesSvg({ eye: EYE.shut, blush: f.blush });
+      clearTimeout(blinkTimer);
+      blinkTimer = setTimeout(function () { draw(current); }, ms || 140);
     }
 
     /** 目線(-1〜1)。指を追いかける・きょろきょろする */

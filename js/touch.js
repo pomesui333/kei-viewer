@@ -1,8 +1,8 @@
 /*
  * タッチ判定(指・Apple Pencil)
- *  タップ  : 短く押して離す → 頭なら笑顔、体なら驚き(続けてつつくと怒る)
- *  なでる  : 頭の上で動かす → なでなで照れ
- *  長押し  : 動かさずに押し続ける → 見つめる
+ *  タップ    : 1回 → 怒り(3-B)、続けてタップ → ！
+ *  スワイプ  : 指を動かす → じと目照れ(4-A) か 照れ笑い(2-B) をランダムに
+ *  長押し    : 動かさずに押し続ける → じと目(4-A)
  */
 (function () {
   var S, active = null, tapLog = [];
@@ -30,7 +30,7 @@
       holdTimer: setTimeout(function () {
         if (active && !active.petting && active.dist < S.touch.tapMaxMovePx) {
           active.holding = true;
-          KeiState.beginTouch('stare');
+          KeiState.beginTouch('jito');
           KeiApp.log('長押し');
         }
       }, S.touch.holdMinMs)
@@ -51,10 +51,10 @@
 
     if (active.dist >= S.touch.tapMaxMovePx) clearTimeout(active.holdTimer);
 
-    if (!active.petting && !active.holding && active.zone === 'head' && active.dist > S.touch.petMinMovePx) {
+    if (!active.petting && !active.holding && active.dist > S.touch.petMinMovePx) {
       active.petting = true;
-      KeiState.beginTouch('shy_pet');
-      KeiApp.log('なでる');
+      KeiState.beginTouch(Math.random() < 0.5 ? 'jito_shy' : 'smile_shy');
+      KeiApp.log('スワイプ');
     }
   }
 
@@ -86,22 +86,16 @@
 
   function tap(zone, x, y) {
     if (KeiState.isSleeping()) { KeiState.wakeIfSleeping(); return; }
-    if (zone === 'head') {
-      tapLog = [];
-      KeiState.react('smile', S.touch.tapReturnMs);
-      KeiApp.log('頭をタップ');
-      return;
-    }
     var now = performance.now();
-    tapLog = tapLog.filter(function (t) { return now - t < S.touch.angryTapWindowMs; });
+    tapLog = tapLog.filter(function (t) { return now - t < S.touch.rapidTapWindowMs; });
     tapLog.push(now);
-    if (tapLog.length >= S.touch.angryTapCount) {
+    if (tapLog.length >= S.touch.rapidTapCount) {
       tapLog = [];
-      KeiState.react('angry', S.touch.angryReturnMs);
-      KeiApp.log('つつきすぎて怒った');
+      KeiState.react('surprised', S.touch.rapidReturnMs);
+      KeiApp.log('連続タップ → ！');
     } else {
-      KeiState.react('surprised', S.touch.tapReturnMs);
-      KeiApp.log('体をタップ (' + tapLog.length + '/' + S.touch.angryTapCount + ')');
+      KeiState.react('angry', S.touch.tapReturnMs);
+      KeiApp.log('タップ (' + tapLog.length + '/' + S.touch.rapidTapCount + ')');
     }
   }
 
