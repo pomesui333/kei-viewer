@@ -38,6 +38,22 @@
   KeiApp.face = face;
   face.fit();
   window.addEventListener('resize', function () { face.fit(); });
+
+  // デバッグパネルを出している間は、顔をパネルの上の空いた所に縮めて、口まで見えるようにする
+  function layoutDebug() {
+    var c = $('chara');
+    if (document.body.classList.contains('debug')) {
+      c.style.top = ($('status').getBoundingClientRect().bottom + 4) + 'px';
+      c.style.bottom = (window.innerHeight - $('debug').getBoundingClientRect().top + 4) + 'px';
+    } else {
+      c.style.top = '';
+      c.style.bottom = '';
+    }
+    face.fit();
+  }
+  new MutationObserver(layoutDebug).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  if (window.ResizeObserver) new ResizeObserver(layoutDebug).observe($('debug'));
+  window.addEventListener('resize', layoutDebug);
   var startBtn = $('start-btn');
   KeiState.init(S, { face: face, bounce: $('bounce'), onChange: onExprChange });
 
